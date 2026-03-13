@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ROI Projets</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --primary-2: #1e293b;
+      --accent: #eef2ff;
+      --good: #065f46;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding-bottom: 40px;
+    }
+
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      padding: 16px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .value {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card {
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      font-size: 17px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #94a3b8;
+      box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.15);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      flex: 1 1 220px;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 1 1 220px;
+    }
+
+    .highlight {
+      background: var(--accent);
+      color: var(--primary-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chart-wrap {
+      height: 250px;
+      margin-top: 6px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <h1>ROI Projets</h1>
+      <p class="subtitle">Calculateur iPhone-friendly pour estimer l'investissement, le chiffre d'affaires, la marge brute, le break-even et le ROI sur plusieurs années.</p>
+    </section>
+
+    <section class="grid metrics">
+      <div class="card metric">
+        <div class="label">Investissement total</div>
+        <div class="value" id="investmentValue">0 €</div>
+      </div>
+      <div class="card metric">
+        <div class="label">CA annuel</div>
+        <div class="value" id="annualRevenueValue">0 €</div>
+      </div>
+      <div class="card metric">
+        <div class="label">Marge brute annuelle</div>
+        <div class="value" id="annualMarginValue">0 €</div>
+      </div>
+      <div class="card metric">
+        <div class="label">Break-even</div>
+        <div class="value" id="breakEvenValue">-</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Hypothèses</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="projectName">Nom du projet</label>
+          <input id="projectName" type="text" value="Projet containers" />
+        </div>
+        <div class="field">
+          <label for="reference">Référence</label>
+          <input id="reference" type="text" value="CON064N" />
+        </div>
+        <div class="field">
+          <label for="quantity">Quantité</label>
+          <input id="quantity" type="number" inputmode="numeric" value="50" />
+        </div>
+        <div class="field">
+          <label for="unitCost">Coût unitaire (€)</label>
+          <input id="unitCost" type="number" inputmode="decimal" value="297" />
+        </div>
+        <div class="field">
+          <label for="monthlyRent">Prix locatif mensuel / unité (€)</label>
+          <input id="monthlyRent" type="number" inputmode="decimal" value="42" />
+        </div>
+        <div class="field">
+          <label for="maintenance">MAD / unité / an (€)</label>
+          <input id="maintenance" type="number" inputmode="decimal" value="30" />
+        </div>
+        <div class="field">
+          <label for="otherAnnualCosts">Autres coûts annuels (€)</label>
+          <input id="otherAnnualCosts" type="number" inputmode="decimal" value="0" />
+        </div>
+        <div class="field">
+          <label for="depreciationYears">Durée d'amortissement (années)</label>
+          <input id="depreciationYears" type="number" inputmode="numeric" value="10" />
+        </div>
+        <div class="field">
+          <label for="horizonYears">Horizon d'analyse (années)</label>
+          <input id="horizonYears" type="number" inputmode="numeric" value="7" min="1" max="15" />
+        </div>
+        <div class="field">
+          <div class="range-row">
+            <label for="utilization">Taux d'utilisation</label>
+            <span id="utilizationLabel">96%</span>
+          </div>
+          <input id="utilization" type="range" min="0" max="100" step="1" value="96" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-primary" id="exportCsvBtn">Exporter la projection en CSV</button>
+        <button class="btn-secondary" id="resetBtn">Réinitialiser les valeurs</button>
+      </div>
+      <div class="highlight">Astuce iPhone : ouvre cette page dans Safari, puis touche <strong>Partager</strong> → <strong>Sur l'écran d'accueil</strong> pour l'utiliser comme une appli.</div>
+    </section>
+
+    <section class="card">
+      <h2>Synthèse</h2>
+      <div class="grid metrics" style="margin-bottom: 0;">
+        <div class="metric" style="padding: 0; box-shadow: none; border: 0; background: transparent;">
+          <div class="label">CA mensuel / unité corrigé</div>
+          <div class="value" id="monthlyRevenuePerUnitValue" style="font-size: 22px;">0 €</div>
+        </div>
+        <div class="metric" style="padding: 0; box-shadow: none; border: 0; background: transparent;">
+          <div class="label">Amortissement annuel</div>
+          <div class="value" id="annualDepreciationValue" style="font-size: 22px;">0 €</div>
+        </div>
+        <div class="metric" style="padding: 0; box-shadow: none; border: 0; background: transparent;">
+          <div class="label">ROI final sur CA</div>
+          <div class="value" id="roiRevenueValue" style="font-size: 22px;">0 %</div>
+        </div>
+        <div class="metric" style="padding: 0; box-shadow: none; border: 0; background: transparent;">
+          <div class="label">ROI net final</div>
+          <div class="value" id="roiNetValue" style="font-size: 22px;">0 %</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Évolution du cash net cumulé</h2>
+      <div class="chart-wrap">
+        <canvas id="chart" width="700" height="250"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Projection annuelle</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mois</th>
+              <th>CA annuel</th>
+              <th>Marge brute</th>
+              <th>CA cumulé</th>
+              <th>Cash net cumulé</th>
+              <th>ROI CA</th>
+              <th>ROI net</th>
+            </tr>
+          </thead>
+          <tbody id="projectionBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="footer-note">Fichier unique HTML : pratique à garder sur iPhone, Mac ou PC.</p>
+  </div>
+
+  <script>
+    const defaults = {
+      projectName: 'Projet containers',
+      reference: 'CON064N',
+      quantity: 50,
+      unitCost: 297,
+      monthlyRent: 42,
+      utilization: 96,
+      maintenance: 30,
+      otherAnnualCosts: 0,
+      depreciationYears: 10,
+      horizonYears: 7,
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    const inputs = {
+      projectName: el('projectName'),
+      reference: el('reference'),
+      quantity: el('quantity'),
+      unitCost: el('unitCost'),
+      monthlyRent: el('monthlyRent'),
+      utilization: el('utilization'),
+      maintenance: el('maintenance'),
+      otherAnnualCosts: el('otherAnnualCosts'),
+      depreciationYears: el('depreciationYears'),
+      horizonYears: el('horizonYears')
+    };
+
+    const euro = (value) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Number(value || 0));
+    const pct = (value) => `${Number(value || 0).toFixed(1)} %`;
+
+    function getValues() {
+      return {
+        projectName: inputs.projectName.value,
+        reference: inputs.reference.value,
+        quantity: Number(inputs.quantity.value || 0),
+        unitCost: Number(inputs.unitCost.value || 0),
+        monthlyRent: Number(inputs.monthlyRent.value || 0),
+        utilization: Number(inputs.utilization.value || 0),
+        maintenance: Number(inputs.maintenance.value || 0),
+        otherAnnualCosts: Number(inputs.otherAnnualCosts.value || 0),
+        depreciationYears: Math.max(1, Number(inputs.depreciationYears.value || 1)),
+        horizonYears: Math.max(1, Number(inputs.horizonYears.value || 1)),
+      };
+    }
+
+    function buildProjection(v) {
+      const investment = v.quantity * v.unitCost;
+      const monthlyRevenuePerUnit = v.monthlyRent * (v.utilization / 100);
+      const annualRevenue = monthlyRevenuePerUnit * 12 * v.quantity;
+      const annualMaintenance = v.maintenance * v.quantity;
+      const annualGrossMargin = annualRevenue - annualMaintenance - v.otherAnnualCosts;
+      const annualDepreciation = investment / v.depreciationYears;
+      const breakEvenMonths = annualGrossMargin > 0 ? (investment / annualGrossMargin) * 12 : null;
+
+      let cumulativeRevenue = 0;
+      let cumulativeCash = -investment;
+      const rows = [];
+
+      for (let year = 1; year <= v.horizonYears; year++) {
+        cumulativeRevenue += annualRevenue;
+        cumulativeCash += annualGrossMargin;
+        rows.push({
+          months: year * 12,
+          annualRevenue,
+          annualGrossMargin,
+          cumulativeRevenue,
+          cumulativeCash,
+          roiRevenue: investment ? ((cumulativeRevenue - investment) / investment) * 100 : 0,
+          roiNet: investment ? (cumulativeCash / investment) * 100 : 0,
+          annualDepreciation,
+        });
+      }
+
+      return { investment, monthlyRevenuePerUnit, annualRevenue, annualGrossMargin, annualDepreciation, breakEvenMonths, rows };
+    }
+
+    function drawChart(rows) {
+      const canvas = el('chart');
+      const ctx = canvas.getContext('2d');
+      const ratio = window.devicePixelRatio || 1;
+      const width = canvas.clientWidth || 700;
+      const height = 250;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const padding = { top: 20, right: 18, bottom: 34, left: 58 };
+      const chartW = width - padding.left - padding.right;
+      const chartH = height - padding.top - padding.bottom;
+
+      const values = rows.map(r => r.cumulativeCash);
+      const minVal = Math.min(...values, 0);
+      const maxVal = Math.max(...values, 0, 1);
+      const range = maxVal - minVal || 1;
+
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padding.top + (chartH / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(padding.left, y);
+        ctx.lineTo(width - padding.right, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '12px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i <= 4; i++) {
+        const val = maxVal - (range / 4) * i;
+        const y = padding.top + (chartH / 4) * i;
+        ctx.fillText(euro(val), padding.left - 8, y);
+      }
+
+      const zeroY = padding.top + ((maxVal - 0) / range) * chartH;
+      ctx.strokeStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(padding.left, zeroY);
+      ctx.lineTo(width - padding.right, zeroY);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      rows.forEach((row, index) => {
+        const x = padding.left + (chartW * index) / Math.max(rows.length - 1, 1);
+        const y = padding.top + ((maxVal - row.cumulativeCash) / range) * chartH;
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      rows.forEach((row, index) => {
+        const x = padding.left + (chartW * index) / Math.max(rows.length - 1, 1);
+        const y = padding.top + ((maxVal - row.cumulativeCash) / range) * chartH;
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      rows.forEach((row, index) => {
+        const x = padding.left + (chartW * index) / Math.max(rows.length - 1, 1);
+        ctx.fillText(String(row.months), x, height - padding.bottom + 8);
+      });
+    }
+
+    function update() {
+      const values = getValues();
+      el('utilizationLabel').textContent = `${values.utilization}%`;
+      const data = buildProjection(values);
+      const last = data.rows[data.rows.length - 1] || {};
+
+      el('investmentValue').textContent = euro(data.investment);
+      el('annualRevenueValue').textContent = euro(data.annualRevenue);
+      el('annualMarginValue').textContent = euro(data.annualGrossMargin);
+      el('breakEvenValue').textContent = data.breakEvenMonths ? `${data.breakEvenMonths.toFixed(1)} mois` : 'Non atteint';
+      el('monthlyRevenuePerUnitValue').textContent = euro(data.monthlyRevenuePerUnit);
+      el('annualDepreciationValue').textContent = euro(data.annualDepreciation);
+      el('roiRevenueValue').textContent = pct(last.roiRevenue || 0);
+      el('roiNetValue').textContent = pct(last.roiNet || 0);
+
+      const tbody = el('projectionBody');
+      tbody.innerHTML = '';
+      data.rows.forEach((row) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.months}</td>
+          <td>${euro(row.annualRevenue)}</td>
+          <td>${euro(row.annualGrossMargin)}</td>
+          <td>${euro(row.cumulativeRevenue)}</td>
+          <td>${euro(row.cumulativeCash)}</td>
+          <td>${pct(row.roiRevenue)}</td>
+          <td>${pct(row.roiNet)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      drawChart(data.rows);
+      window.currentProjection = { values, data };
+    }
+
+    function resetValues() {
+      Object.keys(defaults).forEach((key) => {
+        inputs[key].value = defaults[key];
+      });
+      update();
+    }
+
+    function exportCsv() {
+      const payload = window.currentProjection;
+      if (!payload) return;
+
+      const rows = [
+        ['Projet', payload.values.projectName],
+        ['Référence', payload.values.reference],
+        [],
+        ['Mois', 'CA annuel', 'Marge brute annuelle', 'CA cumulé', 'Cash net cumulé', 'ROI CA (%)', 'ROI net (%)']
+      ];
+
+      payload.data.rows.forEach((row) => {
+        rows.push([
+          row.months,
+          row.annualRevenue.toFixed(2),
+          row.annualGrossMargin.toFixed(2),
+          row.cumulativeRevenue.toFixed(2),
+          row.cumulativeCash.toFixed(2),
+          row.roiRevenue.toFixed(2),
+          row.roiNet.toFixed(2)
+        ]);
+      });
+
+      const csv = rows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `projection_roi_${payload.values.reference || 'projet'}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    Object.values(inputs).forEach((node) => {
+      node.addEventListener('input', update);
+      node.addEventListener('change', update);
+    });
+    el('resetBtn').addEventListener('click', resetValues);
+    el('exportCsvBtn').addEventListener('click', exportCsv);
+    window.addEventListener('resize', update);
+
+    update();
+  </script>
+</body>
+</html>
